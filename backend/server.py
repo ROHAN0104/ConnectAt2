@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException, UploadFile, File, Form
+from fastapi import FastAPI, APIRouter, HTTPException, UploadFile, File, Form, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,7 +6,7 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, EmailStr
-from typing import List, Optional
+from typing import List, Optional, Dict
 import uuid
 from datetime import datetime, timezone, timedelta
 from passlib.context import CryptContext
@@ -35,6 +35,44 @@ app = FastAPI()
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
+
+# WebSocket Connection Manager
+class ConnectionManager:
+    def __init__(self):
+        self.active_connections: Dict[str, WebSocket] = {}
+        self.user_connections: Dict[str, str] = {}  # user_id -> connection_id mapping
+
+    async def connect(self, websocket: WebSocket, user_id: str, connection_id: str):
+        await websocket.accept()
+        self.active_connections[connection_id] = websocket
+        self.user_connections[user_id] = connection_id
+        logger.info(f"WebSocket connected: {user_id} ({connection_id})")
+
+    def disconnect(self, connection_id: str, user_id: str = None):
+        if connection_id in self.active_connections:
+            del self.active_connections[connection_id]
+        if user_id and user_id in self.user_connections:
+            del self.user_connections[user_id]
+        logger.info(f"WebSocket disconnected: {connection_id}")
+
+    async def send_personal_notification(self, user_id: str, notification: dict):
+        """Send notification to a specific user"""
+        connection_id = self.user_connections.get(user_id)
+        if connection_id and connection_id in self.active_connections:
+            try:
+                await self.active_connections[connection_id].send_json(notification)
+                logger.info(f"Sent notification to {user_id}: {notification['type']}")
+            except Exception as e:
+                logger.error(f"Error sending notification to {user_id}: {e}")
+                self.disconnect(connection_id, user_id)
+
+    async def broadcast(self, notification: dict, exclude_user: str = None):
+        """Broadcast notification to all connected users except one"""
+        for user_id, connection_id in list(self.user_connections.items()):
+            if user_id != exclude_user:
+                await self.send_personal_notification(user_id, notification)
+
+manager = ConnectionManager()
 
 # Helper Functions
 def hash_password(password: str) -> str:
