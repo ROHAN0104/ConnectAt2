@@ -170,21 +170,45 @@ class ConnectAtAPITester:
         return None
 
     def test_startup_signup(self):
-        """Test startup signup (without file upload for simplicity)"""
+        """Test startup signup with multipart form data"""
         startup_data = self.generate_test_user_data("startup")
         
-        # For multipart form data, we'll send as JSON for testing
-        success, response = self.run_test(
-            "Startup Signup",
-            "POST",
-            "auth/signup/startup",
-            200,
-            data=startup_data
-        )
+        # Send as multipart form data
+        url = f"{self.base_url}/auth/signup/startup"
+        print(f"\n🔍 Testing Startup Signup...")
+        print(f"📍 URL: {url}")
         
-        if success and response.get('token'):
-            return response.get('user', {})
-        return None
+        try:
+            # Prepare form data
+            form_data = {key: str(value) for key, value in startup_data.items()}
+            
+            response = requests.post(url, data=form_data, timeout=10)
+            print(f"📊 Status Code: {response.status_code}")
+            
+            success = response.status_code == 200
+            
+            if success:
+                self.log_result("Startup Signup", True)
+                try:
+                    json_response = response.json()
+                    if json_response.get('token'):
+                        return json_response.get('user', {})
+                    return None
+                except:
+                    return None
+            else:
+                error_details = f"Expected 200, got {response.status_code}"
+                try:
+                    if response.text:
+                        error_details += f" - Response: {response.text[:200]}"
+                except:
+                    pass
+                self.log_result("Startup Signup", False, error_details)
+                return None
+        
+        except Exception as e:
+            self.log_result("Startup Signup", False, f"Exception: {str(e)}")
+            return None
 
     def test_researcher_signup(self):
         """Test researcher signup"""
