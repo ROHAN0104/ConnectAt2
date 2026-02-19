@@ -127,12 +127,26 @@ const CompleteDashboard = () => {
               </button>
               
               <button
+                onClick={() => setShowNotifications(!showNotifications)}
                 className="flex flex-col items-center gap-1 text-slate-600 hover:text-emerald-600 transition-all relative"
                 data-testid="nav-notifications"
               >
                 <Bell className="w-6 h-6" />
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white text-xs rounded-full flex items-center justify-center">2</span>
+                {unreadCount > 0 && (
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white text-xs rounded-full flex items-center justify-center animate-pulse">
+                    {unreadCount > 9 ? '9+' : unreadCount}
+                  </span>
+                )}
               </button>
+              
+              {/* WebSocket Status Indicator */}
+              <div className="relative" title={isConnected ? 'Connected' : 'Disconnected'}>
+                {isConnected ? (
+                  <Wifi className="w-5 h-5 text-emerald-600" />
+                ) : (
+                  <WifiOff className="w-5 h-5 text-slate-400" />
+                )}
+              </div>
               
               <div className="relative">
                 <Avatar className="w-10 h-10 cursor-pointer ring-2 ring-emerald-500" data-testid="profile-icon">
