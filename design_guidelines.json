@@ -1,0 +1,173 @@
+{
+  "project_name": "Connect At",
+  "design_philosophy": {
+    "identity": "The Anti-AI Designer (E1)",
+    "core_principles": [
+      "Fusion over Imitation: Mix Professional Networking with High-Energy Growth Aesthetics.",
+      "Emotion First: Trust, Ambition, and Clarity.",
+      "Content is King: Every pixel serves the 'Connect' narrative.",
+      "Zoom In: Big, bold typography and imagery.",
+      "Negative Space: Luxurious spacing (p-8 to p-12)."
+    ],
+    "anti_patterns": [
+      "No generic 'Inter' everywhere.",
+      "No 'Center-Everything' layouts.",
+      "No 100% width boring cards.",
+      "No default 'SaaS Blue' or 'Bootstrap' columns."
+    ]
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Manrope, sans-serif",
+      "body": "Inter, sans-serif",
+      "accent": "Space Grotesk, monospace"
+    },
+    "scale": {
+      "h1": "text-5xl md:text-7xl font-bold tracking-tight",
+      "h2": "text-4xl md:text-5xl font-bold tracking-tight",
+      "h3": "text-2xl md:text-3xl font-semibold",
+      "body_lg": "text-lg md:text-xl leading-relaxed text-slate-600",
+      "body_base": "text-base leading-relaxed text-slate-600",
+      "caption": "text-sm font-medium tracking-wide uppercase text-slate-500"
+    }
+  },
+  "colors": {
+    "theme": "light",
+    "palette": {
+      "primary": {
+        "DEFAULT": "#10b981",
+        "foreground": "#ffffff",
+        "hover": "#059669",
+        "light": "#d1fae5",
+        "dark": "#064e3b"
+      },
+      "secondary": {
+        "DEFAULT": "#0f172a",
+        "foreground": "#ffffff"
+      },
+      "accent": {
+        "DEFAULT": "#bef264",
+        "foreground": "#1a2e05"
+      },
+      "background": {
+        "DEFAULT": "#ffffff",
+        "subtle": "#f8fafc",
+        "emerald_tint": "#ecfdf5"
+      },
+      "foreground": {
+        "DEFAULT": "#0f172a",
+        "muted": "#64748b"
+      },
+      "border": "#e2e8f0"
+    },
+    "gradient_strategies": {
+      "hero_overlay": "bg-gradient-to-b from-white/0 via-white/50 to-white",
+      "emerald_glow": "bg-gradient-to-tr from-emerald-500/20 to-teal-500/20"
+    }
+  },
+  "visual_enhancers": {
+    "radius": {
+      "default": "rounded-xl",
+      "card": "rounded-2xl",
+      "button": "rounded-full"
+    },
+    "shadows": {
+      "card": "shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_40px_-4px_rgba(16,185,129,0.15)] transition-all duration-300",
+      "float": "shadow-2xl shadow-emerald-900/10",
+      "text_glow": "drop-shadow-[0_0_15px_rgba(16,185,129,0.5)]"
+    },
+    "glassmorphism": {
+      "default": "bg-white/70 backdrop-blur-xl border border-white/20 shadow-sm",
+      "dark": "bg-black/40 backdrop-blur-md border border-white/10"
+    },
+    "borders": {
+      "subtle": "border border-slate-100",
+      "highlight": "border border-emerald-500/30"
+    }
+  },
+  "layout_strategies": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_spacing": "py-24 md:py-32",
+    "grid_bento": "grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(200px,auto)]"
+  },
+  "components_instructions": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg hover:shadow-emerald-500/25 transition-all duration-300 transform hover:-translate-y-1",
+      "outline": "border-2 border-slate-200 hover:border-primary hover:text-primary bg-transparent"
+    },
+    "cards": {
+      "feature": "bg-white p-8 rounded-2xl border border-slate-100 hover:border-emerald-500/30 transition-all duration-300 group relative overflow-hidden",
+      "niche": "min-w-[280px] h-[350px] bg-slate-50 rounded-2xl p-6 flex flex-col justify-end relative group cursor-pointer hover:bg-emerald-900 transition-colors duration-500"
+    },
+    "inputs": {
+      "style": "bg-slate-50 border-transparent focus:border-emerald-500 focus:ring-0 focus:bg-white transition-all duration-300 rounded-lg h-12 px-4"
+    }
+  },
+  "sections_specifics": {
+    "navbar": {
+      "logo": "font-manrope font-extrabold text-2xl tracking-tighter text-emerald-600",
+      "logo_suffix": "text-black",
+      "links": "text-sm font-semibold text-slate-600 hover:text-emerald-600 transition-colors",
+      "cta": "bg-emerald-600 text-white rounded-full px-6 py-2 hover:bg-emerald-700 transition-all"
+    },
+    "hero": {
+      "background": "Scrolling marquee of office/tech images with overlay",
+      "content": "Centered search bar, massive headline"
+    },
+    "features_row": {
+      "cards_text": ["DREAM BIG SCALE FAST", "INVEST IN THE FUTURE", "BE THE CHANGE MAKER", "FROM LAB TO LAUNCH"],
+      "style": "bg-emerald-600 text-white hover:bg-black transition-colors duration-500"
+    },
+    "steps_row": {
+      "circles": "w-64 h-64 rounded-full bg-slate-100 flex items-center justify-center relative hover:scale-105 transition-transform"
+    }
+  },
+  "image_urls": {
+    "hero_backgrounds": [
+      "https://images.unsplash.com/photo-1677078610152-8a627d8ced8d?q=80&w=2000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1760813360432-9b5d79eb9679?q=80&w=2000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1624555130296-e551faf8969b?q=80&w=2000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1595419580155-6e6691f102cd?q=80&w=2000&auto=format&fit=crop",
+      "https://images.pexels.com/photos/7414108/pexels-photo-7414108.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+    ],
+    "niche_covers": [
+      "https://images.unsplash.com/photo-1766297247287-9bf80d5f8281?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1758206523826-a65d4cf070aa?q=80&w=800&auto=format&fit=crop",
+      "https://images.pexels.com/photos/8879120/pexels-photo-8879120.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://images.pexels.com/photos/8439001/pexels-photo-8439001.jpeg?auto=compress&cs=tinysrgb&w=800"
+    ],
+    "placeholders": {
+      "user_avatar": "https://images.unsplash.com/photo-1704652329540-851160c7741f?q=80&w=200&auto=format&fit=crop"
+    }
+  },
+  "libraries": {
+    "icons": "lucide-react",
+    "motion": "framer-motion",
+    "carousel": "embla-carousel-react",
+    "toast": "sonner"
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install `framer-motion`, `lucide-react`, `embla-carousel-react`, `sonner`.",
+    "2. THEME: Update `index.css` with the Color Palette variables defined above.",
+    "3. NAVBAR: Implement 'Connect At' logo (Green/Black). Links: About Us, Our Work, Connect Us, Login/Signup (Green Button).",
+    "4. HERO: Create a full-width section. Background: Auto-scrolling marquee of the 'hero_backgrounds' images. Overlay: Glassmorphism. Content: Search Bar centered.",
+    "5. NICHES: Horizontal scrollable list. Use 'niche_covers' for backgrounds. Titles: Fintech, BioTech, EdTech, etc.",
+    "6. FEATURES: 4 Cards (Grid 2x2 or 4x1). Green Background. Text: 'DREAM BIG...', 'INVEST...', etc. Hover: 'Raise' effect (translate-y). Connect Us text at bottom.",
+    "7. STEPS: 'You're 3 steps away'. 3 Circular Cards. Images inside. Hover: Scale up.",
+    "8. TESTIMONIALS: Infinite marquee of cards. Avatar + Name + Lorem Ipsum.",
+    "9. AUTH FLOW: ",
+    "   - Login/Signup Click -> Modal (Blur BG).",
+    "   - Tabs: Login / Signup.",
+    "   - Login: Username, Password, Continue -> Dashboard.",
+    "   - Signup: Role Selection (Startup/Investor vs Researcher/Mentor). Two circular options.",
+    "   - Role Click -> Specific Form (Name, Sector, Desc) -> Continue.",
+    "10. DASHBOARD: Sidebar (Nav), Main Feed, Right Panel (Connections).",
+    "11. UNIVERSAL: Add `data-testid` to all interactive elements."
+  ],
+  "universal_guidelines": [
+    "Do NOT use gradients for text.",
+    "Do NOT center align the app container.",
+    "Use 2-3x more spacing (p-8, p-12) than usual.",
+    "Every interaction needs a micro-animation (hover, focus, click)."
+  ]
+}
