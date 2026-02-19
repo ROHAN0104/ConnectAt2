@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-scroll';
 import { Button } from '@/components/ui/button';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
 
 const Navbar = ({ onOpenAuth }) => {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,6 +15,11 @@ const Navbar = ({ onOpenAuth }) => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const navLinks = [
+    { to: 'about-section', label: 'About Us' },
+    { to: 'testimonials-section', label: 'Our Work' },
+  ];
 
   return (
     <motion.nav
@@ -32,26 +39,20 @@ const Navbar = ({ onOpenAuth }) => {
             </span>
           </div>
 
-          {/* Navigation Links */}
+          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link
-              to="about-section"
-              smooth={true}
-              duration={500}
-              className="text-sm font-semibold text-slate-600 hover:text-emerald-600 transition-colors cursor-pointer"
-              data-testid="nav-about-link"
-            >
-              About Us
-            </Link>
-            <Link
-              to="testimonials-section"
-              smooth={true}
-              duration={500}
-              className="text-sm font-semibold text-slate-600 hover:text-emerald-600 transition-colors cursor-pointer"
-              data-testid="nav-work-link"
-            >
-              Our Work
-            </Link>
+            {navLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                smooth={true}
+                duration={500}
+                className="text-sm font-semibold text-slate-600 hover:text-emerald-600 transition-colors cursor-pointer"
+                data-testid={`nav-${link.label.toLowerCase().replace(' ', '-')}-link`}
+              >
+                {link.label}
+              </Link>
+            ))}
             <a
               href="/contact"
               className="text-sm font-semibold text-slate-600 hover:text-emerald-600 transition-colors"
@@ -67,8 +68,67 @@ const Navbar = ({ onOpenAuth }) => {
               Login / Signup
             </Button>
           </div>
+
+          {/* Mobile Menu Button */}
+          <div className="md:hidden">
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 rounded-lg hover:bg-slate-100 transition-colors"
+              data-testid="mobile-menu-button"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-6 h-6 text-slate-700" />
+              ) : (
+                <Menu className="w-6 h-6 text-slate-700" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+            className="md:hidden bg-white border-t border-slate-200"
+          >
+            <div className="px-4 py-4 space-y-3">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  smooth={true}
+                  duration={500}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-3 px-4 text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-lg transition-colors cursor-pointer"
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <a
+                href="/contact"
+                className="block py-3 px-4 text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-lg transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Connect Us
+              </a>
+              <Button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenAuth('login');
+                }}
+                className="w-full bg-emerald-600 text-white rounded-full py-3 hover:bg-emerald-700 transition-all shadow-lg"
+              >
+                Login / Signup
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.nav>
   );
 };
