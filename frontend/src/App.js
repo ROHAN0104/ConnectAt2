@@ -3,8 +3,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import '@/App.css';
 import LandingPage from '@/pages/LandingPage';
-import Dashboard from '@/pages/Dashboard';
-import ConnectionsPage from '@/pages/ConnectionsPage';
+import CompleteDashboard from '@/pages/CompleteDashboard';
+import ConnectionsPageWithAnalytics from '@/pages/ConnectionsPageWithAnalytics';
 import ContactUsPage from '@/pages/ContactUsPage';
 
 function App() {
@@ -13,8 +13,8 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<LandingPage />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/connections" element={<ConnectionsPage />} />
+          <Route path="/dashboard" element={<CompleteDashboard />} />
+          <Route path="/connections" element={<ConnectionsPageWithAnalytics />} />
           <Route path="/contact" element={<ContactUsPage />} />
         </Routes>
       </BrowserRouter>
