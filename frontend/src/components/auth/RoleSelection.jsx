@@ -1,12 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, Rocket, Flask, Award } from 'lucide-react';
+import { Briefcase, Rocket, Microscope, Award } from 'lucide-react';
 
 const RoleSelection = ({ onSelectRole }) => {
   const roles = [
     { id: 'investor', icon: Briefcase, label: 'Investor', desc: 'Fund the next big idea' },
     { id: 'startup', icon: Rocket, label: 'Startup', desc: 'Launch your venture' },
-    { id: 'researcher', icon: Flask, label: 'Researcher', desc: 'Commercialize your research' },
+    { id: 'researcher', icon: Microscope, label: 'Researcher', desc: 'Commercialize your research' },
     { id: 'mentor', icon: Award, label: 'Mentor', desc: 'Guide the next generation' },
   ];
 
