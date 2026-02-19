@@ -95,7 +95,7 @@ class ConnectAtAPITester:
         base_data = {
             "firstName": f"Test{user_type.capitalize()}",
             "lastName": f"User{timestamp}",
-            "email": f"test{user_type}_{timestamp}_{random_suffix}@connectat.test",
+            "email": f"test{user_type}_{timestamp}_{random_suffix}@example.com",
             "password": "TestPassword123!",
             "countryCode": "+1",
             "phone": "1234567890",
