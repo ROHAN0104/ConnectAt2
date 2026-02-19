@@ -482,6 +482,17 @@ const CompleteDashboard = () => {
       {/* Messaging Panel */}
       {showMessaging && <MessagingPanel onClose={() => setShowMessaging(false)} />}
       
+      {/* Notification Panel */}
+      {showNotifications && (
+        <NotificationPanel
+          notifications={notifications}
+          unreadCount={unreadCount}
+          onMarkAsRead={markAsRead}
+          onClear={clearNotification}
+          onClose={() => setShowNotifications(false)}
+        />
+      )}
+      
       {/* Profile Edit Modal */}
       {showEditProfile && (
         <ProfileEditModal 
