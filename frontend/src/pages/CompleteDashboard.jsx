@@ -9,11 +9,13 @@ import {
   Search, Bell, MessageCircle, Users, Home, 
   Calendar, Settings, Crown, ChevronLeft, ChevronRight,
   Lightbulb, MessageSquare, Share2, TrendingUp, Image as ImageIcon,
-  Link as LinkIcon, Bold, Italic, Underline, Smile
+  Link as LinkIcon, Bold, Italic, Underline, Smile, Wifi, WifiOff
 } from 'lucide-react';
 import MessagingPanel from '@/components/dashboard/MessagingPanel';
 import ProfileEditModal from '@/components/dashboard/ProfileEditModal';
 import ProfileDetailModal from '@/components/dashboard/ProfileDetailModal';
+import NotificationPanel from '@/components/dashboard/NotificationPanel';
+import useWebSocket from '@/hooks/useWebSocket';
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -26,10 +28,14 @@ const CompleteDashboard = () => {
   const [showMessaging, setShowMessaging] = useState(false);
   const [showEditProfile, setShowEditProfile] = useState(false);
   const [showProfileComplete, setShowProfileComplete] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
   const [selectedProfile, setSelectedProfile] = useState(null);
   const [postContent, setPostContent] = useState('');
   const [showCreatePost, setShowCreatePost] = useState(false);
   const [feedFilter, setFeedFilter] = useState('top');
+
+  // WebSocket integration
+  const { isConnected, notifications, unreadCount, markAsRead, clearNotification } = useWebSocket(user.userId);
 
   const handleLogout = () => {
     localStorage.removeItem('token');
