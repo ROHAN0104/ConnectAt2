@@ -14,7 +14,7 @@ const TestimonialsSection = () => {
       name: 'Michael Chen',
       role: 'Angel Investor',
       image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop',
-      quote: 'The quality of startups on this platform is exceptional. I've made three investments already.',
+      quote: 'The quality of startups on this platform is exceptional. I have made three investments already.',
     },
     {
       name: 'Dr. Emily Rodriguez',
