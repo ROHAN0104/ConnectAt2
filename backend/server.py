@@ -407,6 +407,134 @@ async def signup_mentor(mentor: MentorSignup):
 async def root():
     return {"message": "Connect At API is running"}
 
+# WebSocket endpoint
+@app.websocket("/ws/{user_id}")
+async def websocket_endpoint(websocket: WebSocket, user_id: str):
+    connection_id = str(uuid.uuid4())
+    await manager.connect(websocket, user_id, connection_id)
+    
+    # Send welcome notification
+    await manager.send_personal_notification(user_id, {
+        "type": "system",
+        "message": "Connected to real-time notifications",
+        "timestamp": datetime.now(timezone.utc).isoformat()
+    })
+    
+    try:
+        while True:
+            # Keep connection alive and handle incoming messages
+            data = await websocket.receive_text()
+            # Echo back for heartbeat
+            await websocket.send_json({"type": "pong", "timestamp": datetime.now(timezone.utc).isoformat()})
+    except WebSocketDisconnect:
+        manager.disconnect(connection_id, user_id)
+    except Exception as e:
+        logger.error(f"WebSocket error for {user_id}: {e}")
+        manager.disconnect(connection_id, user_id)
+
+# Notification endpoints
+@api_router.post("/notifications/connection-request")
+async def send_connection_request_notification(data: dict):
+    """Send notification when someone sends a connection request"""
+    notification = {
+        "id": str(uuid.uuid4()),
+        "type": "connection_request",
+        "title": "New Connection Request",
+        "message": f"{data.get('from_name')} wants to connect with you",
+        "from_user": data.get('from_user'),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "read": False,
+        "avatar": data.get('avatar', '')
+    }
+    
+    # Save to database
+    await db.notifications.insert_one({
+        **notification,
+        "to_user": data.get('to_user')
+    })
+    
+    # Send real-time notification
+    await manager.send_personal_notification(data.get('to_user'), notification)
+    
+    return {"success": True, "notification": notification}
+
+@api_router.post("/notifications/message")
+async def send_message_notification(data: dict):
+    """Send notification when someone sends a message"""
+    notification = {
+        "id": str(uuid.uuid4()),
+        "type": "message",
+        "title": "New Message",
+        "message": f"{data.get('from_name')}: {data.get('preview', 'Sent you a message')}",
+        "from_user": data.get('from_user'),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "read": False,
+        "avatar": data.get('avatar', '')
+    }
+    
+    await db.notifications.insert_one({
+        **notification,
+        "to_user": data.get('to_user')
+    })
+    
+    await manager.send_personal_notification(data.get('to_user'), notification)
+    
+    return {"success": True, "notification": notification}
+
+@api_router.post("/notifications/post-engagement")
+async def send_post_engagement_notification(data: dict):
+    """Send notification when someone likes or comments on a post"""
+    action = data.get('action', 'liked')  # liked, commented
+    notification = {
+        "id": str(uuid.uuid4()),
+        "type": "engagement",
+        "title": f"Post {action.capitalize()}",
+        "message": f"{data.get('from_name')} {action} your post",
+        "from_user": data.get('from_user'),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "read": False,
+        "avatar": data.get('avatar', '')
+    }
+    
+    await db.notifications.insert_one({
+        **notification,
+        "to_user": data.get('to_user')
+    })
+    
+    await manager.send_personal_notification(data.get('to_user'), notification)
+    
+    return {"success": True, "notification": notification}
+
+@api_router.get("/notifications/{user_id}")
+async def get_notifications(user_id: str):
+    """Get all notifications for a user"""
+    notifications = await db.notifications.find(
+        {"to_user": user_id},
+        {"_id": 0}
+    ).sort("timestamp", -1).limit(50).to_list(50)
+    
+    unread_count = len([n for n in notifications if not n.get('read', False)])
+    
+    return {
+        "notifications": notifications,
+        "unread_count": unread_count
+    }
+
+@api_router.put("/notifications/{notification_id}/read")
+async def mark_notification_read(notification_id: str):
+    """Mark a notification as read"""
+    result = await db.notifications.update_one(
+        {"id": notification_id},
+        {"$set": {"read": True}}
+    )
+    return {"success": result.modified_count > 0}
+
+@api_router.delete("/notifications/{notification_id}")
+async def delete_notification(notification_id: str):
+    """Delete a notification"""
+    result = await db.notifications.delete_one({"id": notification_id})
+    return {"success": result.deleted_count > 0}
+
 # Include the router in the main app
 app.include_router(api_router)
 
