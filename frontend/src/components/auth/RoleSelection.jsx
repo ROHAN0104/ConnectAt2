@@ -1,0 +1,47 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Briefcase, Rocket, Flask, Award } from 'lucide-react';
+
+const RoleSelection = ({ onSelectRole }) => {
+  const roles = [
+    { id: 'investor', icon: Briefcase, label: 'Investor', desc: 'Fund the next big idea' },
+    { id: 'startup', icon: Rocket, label: 'Startup', desc: 'Launch your venture' },
+    { id: 'researcher', icon: Flask, label: 'Researcher', desc: 'Commercialize your research' },
+    { id: 'mentor', icon: Award, label: 'Mentor', desc: 'Guide the next generation' },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="text-center">
+        <h2 className="text-3xl font-bold text-slate-900 mb-2">Join Connect At</h2>
+        <p className="text-slate-600 mb-2">Let's get you started on your journey to connect, collaborate, and create impact.</p>
+        <p className="text-lg font-semibold text-emerald-600">How should we welcome you?</p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4">
+        {roles.map((role) => {
+          const Icon = role.icon;
+          return (
+            <motion.button
+              key={role.id}
+              whileHover={{ scale: 1.05, y: -4 }}
+              onClick={() => onSelectRole(role.id)}
+              className="p-6 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 bg-white hover:bg-emerald-50 transition-all group text-left"
+              data-testid={`role-select-${role.id}`}
+            >
+              <div className="flex flex-col items-center text-center">
+                <div className="w-16 h-16 rounded-full bg-emerald-100 group-hover:bg-emerald-600 flex items-center justify-center mb-4 transition-colors">
+                  <Icon className="w-8 h-8 text-emerald-600 group-hover:text-white transition-colors" />
+                </div>
+                <h3 className="font-bold text-lg text-slate-900 mb-1">{role.label}</h3>
+                <p className="text-sm text-slate-600">{role.desc}</p>
+              </div>
+            </motion.button>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+export default RoleSelection;
